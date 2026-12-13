@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSAO · ICIS 2026</title>
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --fg: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0c0a09; --fg: #f5f5f4; --muted: #a8a29e; --line: #292524; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: var(--bg);
+      color: var(--fg);
+      font: 400 1rem/1.5 ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: 100%; max-width: 22rem; }
+    h1 {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+    li { border-bottom: 1px solid var(--line); }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1rem 0;
+      color: inherit;
+      text-decoration: none;
+      transition: padding 0.2s ease;
+    }
+    a span:last-child { color: var(--muted); transition: transform 0.2s ease; }
+    a:hover, a:focus-visible { padding-left: 0.25rem; outline: none; }
+    a:hover span:last-child, a:focus-visible span:last-child { transform: translateX(-0.25rem); color: var(--fg); }
+    small { display: block; color: var(--muted); font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DSAO · ICIS 2026</h1>
+    <ul>
+      <li><a href="#slides"><span>Slides</span><span>→</span></a></li>
+      <li><a href="#schema"><span>Schema</span><span>→</span></a></li>
+      <li>
+        <a id="contact" href="#"><span>Get in touch<small>fmbc(at)dei.uc.pt</small></span><span>→</span></a>
+      </li>
+    </ul>
+  </main>
+  <script>
+    // Build the mailto at runtime so the plain address never appears in the HTML.
+    document.getElementById("contact").href = "mailto:" + ["fmbc", "dei.uc.pt"].join("@");
+  </script>
+</body>
+</html>
